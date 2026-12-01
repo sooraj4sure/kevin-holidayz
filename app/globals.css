@@ -1,0 +1,263 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Kevin Holidayz Tours & Travels — deep emerald + warm gold + ivory.
+   Fraunces serif headings, Manrope body. Premium, mobile-first travel
+   look: soft-rounded cards and pill buttons. */
+:root {
+  --font-display: "Fraunces", Georgia, serif;
+  --font-body: "Manrope", system-ui, sans-serif;
+  --font-meta: "Manrope", system-ui, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #fdfbf5;
+  color: #3f4a44;
+  font-family: var(--font-body);
+  font-size: 16px;
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.15;
+  color: #052e24;
+  letter-spacing: -0.01em;
+}
+
+::selection {
+  background: #b45309;
+  color: #ffffff;
+}
+
+/* Type scale */
+.h-display {
+  font-size: clamp(2.3rem, 5.5vw, 4.2rem);
+}
+.h2 {
+  font-size: clamp(1.9rem, 3.4vw, 2.6rem);
+}
+.h3 {
+  font-size: 1.5rem;
+}
+.text-large {
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+
+/* Meta label — small caps kicker */
+.meta-label {
+  font-family: var(--font-meta);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: #b45309;
+}
+
+/* Hairline divider */
+.hairline {
+  height: 1px;
+  background: #eadfc0;
+}
+
+/* Buttons — pill, Manrope 600 */
+.btn-solid {
+  display: inline-block;
+  background: #b45309;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  padding: 0.9rem 2rem;
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+.btn-solid:hover {
+  background: #92400e;
+}
+.btn-green {
+  display: inline-block;
+  background: #064e3b;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  padding: 0.9rem 2rem;
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+.btn-green:hover {
+  background: #022c22;
+}
+.btn-white {
+  display: inline-block;
+  background: #ffffff;
+  color: #052e24;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  padding: 0.9rem 2rem;
+  border-radius: 999px;
+  transition: opacity 0.2s ease;
+}
+.btn-white:hover {
+  opacity: 0.85;
+}
+.btn-outline-light {
+  display: inline-block;
+  background: transparent;
+  color: #ffffff;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  padding: 0.9rem 2rem;
+  border: 1px solid #ffffff;
+  border-radius: 999px;
+  transition: background 0.2s ease;
+}
+.btn-outline-light:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+.btn-outline {
+  display: inline-block;
+  background: transparent;
+  color: #064e3b;
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.02em;
+  padding: 0.9rem 2rem;
+  border: 1px solid #064e3b;
+  border-radius: 999px;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+.btn-outline:hover {
+  background: #064e3b;
+  color: #ffffff;
+}
+
+/* Text links with arrow */
+.link-arrow {
+  font-size: 15px;
+  font-weight: 600;
+  color: #b45309;
+}
+.link-arrow:hover {
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
+/* Active nav link — 1px underline */
+.nav-active {
+  background-image: linear-gradient(currentColor, currentColor);
+  background-repeat: repeat-x;
+  background-size: 1px 1px;
+  background-position: 0 100%;
+}
+
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.anim-fade-up {
+  animation: fadeUp 0.9s ease both;
+}
+.anim-fade-up-delay {
+  animation: fadeUp 0.9s ease 0.25s both;
+}
+
+/* Scroll-reveal — sections fade/slide in the first time they enter the
+   viewport (driven by components/Reveal.tsx). Content renders visible
+   until JS mounts, so no-JS visitors still see everything. */
+.reveal {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+}
+
+/* Card hover — image zooms slightly, card lifts with a soft shadow. */
+.tour-card {
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
+}
+.tour-card img {
+  transition: transform 0.6s ease;
+}
+.tour-card:hover {
+  transform: translateY(-6px);
+  box-shadow: 0 18px 36px rgba(5, 46, 36, 0.18);
+}
+.tour-card:hover img {
+  transform: scale(1.06);
+}
+@media (prefers-reduced-motion: reduce) {
+  .tour-card,
+  .tour-card img {
+    transition: none;
+  }
+  .tour-card:hover {
+    transform: none;
+  }
+  .tour-card:hover img {
+    transform: none;
+  }
+}
+
+/* Trip planner bot — chat bubbles */
+.bot-bubble {
+  animation: fadeUp 0.35s ease both;
+}
+@keyframes botTyping {
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+  30% {
+    transform: translateY(-4px);
+    opacity: 1;
+  }
+}
+.bot-typing-dot {
+  animation: botTyping 1.2s infinite;
+}
+.bot-typing-dot:nth-child(2) {
+  animation-delay: 0.15s;
+}
+.bot-typing-dot:nth-child(3) {
+  animation-delay: 0.3s;
+}
